@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tirupati Darshan Ticket Booking</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(to right,#f5d020,#f53803);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.header{
+    background:#8B0000;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.header h1{
+    margin-bottom:5px;
+}
+
+.form-section{
+    padding:30px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:bold;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    background:#8B0000;
+    color:white;
+    padding:14px;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#a50000;
+}
+
+.summary{
+    margin-top:20px;
+    background:#f4f4f4;
+    padding:15px;
+    border-radius:10px;
+    display:none;
+}
+
+.summary h3{
+    color:#8B0000;
+    margin-bottom:10px;
+}
+
+.footer{
+    text-align:center;
+    padding:15px;
+    background:#fafafa;
+    color:#555;
+}
+
+@media(max-width:600px){
+    .form-section{
+        padding:20px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🛕 Tirupati Darshan Booking</h1>
+        <p>Book Your Divine Darshan Ticket</p>
+    </div>
+
+    <div class="form-section">
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="name">
+        </div>
+
+        <div class="input-group">
+            <label>Mobile Number</label>
+            <input type="tel" id="mobile">
+        </div>
+
+        <div class="input-group">
+            <label>Aadhaar Number</label>
+            <input type="text" id="aadhaar">
+        </div>
+
+        <div class="input-group">
+            <label>Darshan Date</label>
+            <input type="date" id="date">
+        </div>
+
+        <div class="input-group">
+            <label>Darshan Type</label>
+            <select id="type">
+                <option value="₹300 Special Entry">₹300 Special Entry</option>
+                <option value="Sarva Darshan">Sarva Darshan</option>
+                <option value="Divya Darshan">Divya Darshan</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>Number of Tickets</label>
+            <select id="tickets">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+            </select>
+        </div>
+
+        <button onclick="bookTicket()">Book Now</button>
+
+        <div class="summary" id="summary">
+            <h3>Booking Confirmation</h3>
+            <p id="details"></p>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 Tirupati Darshan Booking Portal
+    </div>
+
+</div>
+
+<script>
+function bookTicket(){
+
+    let name = document.getElementById("name").value.trim();
+    let mobile = document.getElementById("mobile").value.trim();
+    let aadhaar = document.getElementById("aadhaar").value.trim();
+    let date = document.getElementById("date").value;
+    let type = document.getElementById("type").value;
+    let tickets = document.getElementById("tickets").value;
+
+    if(name==="" || mobile==="" || aadhaar==="" || date===""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    if(mobile.length !== 10){
+        alert("Enter valid mobile number");
+        return;
+    }
+
+    let total = 0;
+
+    if(type.includes("₹300")){
+        total = tickets * 300;
+    }
+
+    document.getElementById("summary").style.display="block";
+
+    document.getElementById("details").innerHTML=
+    `
+    <strong>Name:</strong> ${name}<br>
+    <strong>Mobile:</strong> ${mobile}<br>
+    <strong>Darshan Date:</strong> ${date}<br>
+    <strong>Darshan Type:</strong> ${type}<br>
+    <strong>Tickets:</strong> ${tickets}<br>
+    <strong>Total Amount:</strong> ₹${total}<br><br>
+    ✅ Booking Successful. Have a blessed Darshan!
+    `;
+}
+</script>
+
+</body>
+</html>
